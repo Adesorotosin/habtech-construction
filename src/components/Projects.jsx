@@ -1,55 +1,136 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { ArrowRight, ChevronLeft, ChevronRight, MapPin, X } from "lucide-react";
+import { featuredProjects, moreVisuals } from "../data/projects";
 import "./Projects.css";
 
-const projectsData = [
-  { id: 1, image: "/assets/portfolio_1.avif", category: "RESIDENTIAL", title: "Residential Project" },
-  { id: 2, image: "/assets/portfolio_2.avif", category: "INFRASTRUCTURE", title: "Infrastructure Project" },
-  { id: 3, image: "/assets/portfolio_1.avif", category: "RESIDENTIAL", title: "Residential Development" },
-  { id: 4, image: "/assets/portfolio_3.avif", category: "INDUSTRIAL", title: "Industrial Project" },
-  { id: 5, image: "/assets/portfolio_4.avif", category: "INFRASTRUCTURE", title: "Infrastructure Works" },
-];
+const FILTERS = ["All", "Completed", "Ongoing"];
 
-export default function Projects() {
-  const [activeFilter, setActiveFilter] = useState("ALL");
-  const filtered = activeFilter === "ALL" ? projectsData : projectsData.filter((project) => project.category === activeFilter);
+function Lightbox({ project, index, onClose, onChange }) {
+  const total = project.images.length;
+  const go = useCallback((step) => onChange((index + step + total) % total), [index, total, onChange]);
 
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight") go(1);
+      if (e.key === "ArrowLeft") go(-1);
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [go, onClose]);
+
+  const image = project.images[index];
   return (
-    <main className="projects-container">
-      <section className="projects-hero">
-        <div className="projects-hero-container">
-          <div className="projects-hero-content">
-            <span className="projects-eyebrow">SELECTED PROJECTS</span>
-            <h1>WORK<br />IN FOCUS</h1>
-            <p>Explore selected construction visuals across residential, industrial, and infrastructure work. Project details can be expanded as verified project information becomes available.</p>
-          </div>
-          <div className="projects-hero-image"><img src="/assets/portfolio_1.avif" alt="Selected construction project" /></div>
+    <div className="pj-lightbox" role="dialog" aria-modal="true" aria-label={`${project.title} gallery`} onClick={onClose}>
+      <button type="button" className="pj-lb-close" onClick={onClose} aria-label="Close gallery"><X size={22} /></button>
+      {total > 1 && <button type="button" className="pj-lb-nav pj-lb-prev" onClick={(e) => { e.stopPropagation(); go(-1); }} aria-label="Previous image"><ChevronLeft size={26} /></button>}
+      <figure className="pj-lb-figure" onClick={(e) => e.stopPropagation()}>
+        <img src={image.src} alt={image.caption} />
+        <figcaption>{image.caption} <span>{index + 1} / {total}</span></figcaption>
+      </figure>
+      {total > 1 && <button type="button" className="pj-lb-nav pj-lb-next" onClick={(e) => { e.stopPropagation(); go(1); }} aria-label="Next image"><ChevronRight size={26} /></button>}
+    </div>
+  );
+}
+
+function ProjectShowcase({ project, reverse, onOpen }) {
+  const [cover, ...rest] = project.images;
+  const ongoing = project.status === "Ongoing";
+  return (
+    <article className={`pj-showcase ${reverse ? "pj-reverse" : ""}`} id={project.id}>
+      <div className="pj-showcase-top">
+        <button type="button" className="pj-cover" onClick={() => onOpen(project, 0)} aria-label={`View ${project.title} photos`}>
+          <img src={cover.src} alt={cover.caption} loading="lazy" />
+          <span className={`pj-status ${ongoing ? "is-ongoing" : "is-done"}`}><i />{project.status}</span>
+        </button>
+        <div className="pj-info">
+          <span className="pj-type">{project.type}</span>
+          <h2>{project.title}</h2>
+          <p className="pj-location"><MapPin size={16} /> {project.location}</p>
+          <p className="pj-summary">{project.summary}</p>
+          <ul className="pj-highlights">
+            {project.highlights.map((item) => <li key={item}>{item}</li>)}
+          </ul>
         </div>
-        <div className="projects-filter-container">
-          {["ALL", "RESIDENTIAL", "INDUSTRIAL", "INFRASTRUCTURE"].map((category) => (
-            <button key={category} type="button" className={`project-filter ${activeFilter === category ? "active" : ""}`} onClick={() => setActiveFilter(category)}>
-              {category === "ALL" ? "All Projects" : category.charAt(0) + category.slice(1).toLowerCase()}
+      </div>
+      {rest.length > 0 && (
+        <div className="pj-gallery">
+          {rest.map((img, i) => (
+            <button type="button" key={img.src} className="pj-thumb" onClick={() => onOpen(project, i + 1)} aria-label={`Open: ${img.caption}`}>
+              <img src={img.src} alt={img.caption} loading="lazy" />
+              <span>{img.caption}</span>
             </button>
           ))}
         </div>
-      </section>
-      <div className="top-grid">
-        {filtered[0] && <div className="card card-left"><img src={filtered[0].image} alt={filtered[0].title} /><span className="badge-orange">{filtered[0].category}</span><div className="card-overlay-left"><h2>{filtered[0].title}</h2><p>Selected project visual</p></div></div>}
-        {filtered[1] && <div className="card card-right"><img src={filtered[1].image} alt={filtered[1].title} /><div className="white-overlay-box"><span className="cat-subtitle">{filtered[1].category}</span><h3>{filtered[1].title}</h3><p>Project information can be added here when verified details, scope, location, and delivery information are available.</p></div></div>}
-      </div>
-      <div className="bottom-grid">
-        {filtered.slice(2).map((project) => <div key={project.id} className="bottom-card-wrapper"><div className="bottom-card-image"><img src={project.image} alt={project.title} /><div className="gradient-overlay" /><div className="bottom-card-text"><h3>{project.title}</h3><span className="cat-subtitle">{project.category}</span></div></div><div className="bottom-card-meta"><span>PROJECT VISUAL</span><span>{project.category}</span></div></div>)}
-      </div>
-      <section className="featured-case-study">
-        <div className="case-study-image"><img src="/assets/portfolio_2.avif" alt="Construction project visual" /></div>
-        <div className="case-study-content">
-          <div className="case-study-eyebrow"><span className="orange-line" /><span className="eyebrow-text">PROJECT INFORMATION</span></div>
-          <h2>Every project deserves a clear story.</h2>
-          <p className="case-study-desc">Detailed case studies can include verified project scope, location, challenges, decisions, construction stages, and outcomes. We can add those details here as project information is confirmed.</p>
-          <div className="case-study-metrics"><div className="metric-item"><span className="metric-label">DETAIL</span><span className="metric-value">Scope & requirements</span></div><div className="metric-item"><span className="metric-label">DELIVERY</span><span className="metric-value">Process & outcome</span></div></div>
-          <Link to="/contact" className="case-study-link">DISCUSS A PROJECT <span>→</span></Link>
+      )}
+    </article>
+  );
+}
+
+export default function Projects() {
+  const [filter, setFilter] = useState("All");
+  const [lightbox, setLightbox] = useState(null);
+  const shown = featuredProjects.filter((p) => filter === "All" || p.status === filter);
+  const closeLightbox = useCallback(() => setLightbox(null), []);
+  const changeImage = useCallback((index) => setLightbox((prev) => ({ ...prev, index })), []);
+  const ongoingCount = featuredProjects.filter((p) => p.status === "Ongoing").length;
+
+  return (
+    <main className="projects-container">
+      <section className="pj-hero">
+        <span className="projects-eyebrow">SELECTED PROJECTS</span>
+        <h1>WORK<br />IN FOCUS</h1>
+        <p>Real sites, real progress. Browse our renovation and construction projects, from first foundation to final finish.</p>
+        <div className="pj-stats">
+          <div><strong>{featuredProjects.length}</strong><span>Featured projects</span></div>
+          <div><strong>{featuredProjects.length - ongoingCount}</strong><span>Completed</span></div>
+          <div><strong>{ongoingCount}</strong><span>Ongoing</span></div>
         </div>
       </section>
+
+      <div className="pj-filters" role="tablist" aria-label="Filter projects by status">
+        {FILTERS.map((name) => (
+          <button key={name} type="button" role="tab" aria-selected={filter === name} className={`project-filter ${filter === name ? "active" : ""}`} onClick={() => setFilter(name)}>
+            {name === "All" ? "All Projects" : name}
+          </button>
+        ))}
+      </div>
+
+      <div className="pj-list">
+        {shown.map((project, i) => (
+          <ProjectShowcase key={project.id} project={project} reverse={i % 2 === 1} onOpen={(p, index) => setLightbox({ project: p, index })} />
+        ))}
+        {shown.length === 0 && <p className="pj-empty">No {filter.toLowerCase()} projects to show yet.</p>}
+      </div>
+
+      {filter === "All" && (
+        <section className="pj-more">
+          <h3>More Project Visuals</h3>
+          <div className="pj-more-grid">
+            {moreVisuals.map((v) => (
+              <div className="pj-more-card" key={v.title}>
+                <img src={v.image} alt={v.title} loading="lazy" />
+                <div><strong>{v.title}</strong><span>{v.category}</span></div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="pj-cta">
+        <div>
+          <h2>Have a project in mind?</h2>
+          <p>Tell us about your build or renovation and we will take it from there.</p>
+        </div>
+        <Link to="/contact" className="pj-cta-btn">Discuss a project <ArrowRight size={18} /></Link>
+      </section>
+
+      {lightbox && <Lightbox project={lightbox.project} index={lightbox.index} onClose={closeLightbox} onChange={changeImage} />}
     </main>
   );
 }
