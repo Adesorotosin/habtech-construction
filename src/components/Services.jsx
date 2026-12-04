@@ -22,7 +22,7 @@ const services = [
     description:
       "End-to-end construction for residential, commercial, and development projects, from site preparation through finishing and handover.",
     points: ["Residential buildings", "Commercial projects", "New developments"],
-    image: "/assets/Residential_11.avif",
+    image: "/assets/projects/sango-ota/06-slab-formwork.jpg",
   },
   {
     icon: Compass,
@@ -31,7 +31,7 @@ const services = [
     description:
       "Professional guidance before and during construction to help you make practical decisions around scope, materials, feasibility, and execution.",
     points: ["Project feasibility", "Technical guidance", "Pre-construction advice"],
-    image: "/assets/Architectural blueprint.avif",
+    image: "/assets/projects/sango-ota/04-blockwork-lintel.jpg",
   },
   {
     icon: Wrench,
@@ -40,7 +40,7 @@ const services = [
     description:
       "We improve existing spaces with carefully planned renovation and remodeling work that balances function, durability, and the intended design.",
     points: ["Home renovations", "Space upgrades", "Remodeling works"],
-    image: "/assets/adaptive.avif",
+    image: "/assets/projects/apata-ibadan/03-window-installation.jpg",
   },
   {
     icon: ClipboardCheck,
@@ -49,7 +49,7 @@ const services = [
     description:
       "Structured coordination of people, materials, budgets, schedules, and deliverables so your project remains organised from start to completion.",
     points: ["Budget coordination", "Schedule management", "Stakeholder coordination"],
-    image: "/assets/Commercial infrastructure.avif",
+    image: "/assets/projects/sango-ota/02-foundation-works.jpg",
   },
   {
     icon: ShieldCheck,
@@ -58,7 +58,7 @@ const services = [
     description:
       "Professional oversight of construction activities to support quality, safety, workmanship, specifications, and proper project execution on site.",
     points: ["Workmanship checks", "Site coordination", "Quality monitoring"],
-    image: "/assets/portfolio_3.avif",
+    image: "/assets/projects/sango-ota/03-site-inspection.jpg",
   },
   {
     icon: FileText,
@@ -67,7 +67,7 @@ const services = [
     description:
       "Detailed quantity measurement and cost estimation that gives you a clearer understanding of what your project requires before major construction spending begins.",
     points: ["Quantity measurement", "Cost estimation", "Procurement planning"],
-    image: "/assets/Architectural blueprint.avif",
+    image: "/assets/projects/sango-ota/05-slab-reinforcement.jpg",
     featured: true,
   },
   {
@@ -77,7 +77,7 @@ const services = [
     description:
       "Independent property and building inspections to help clients identify visible defects, construction concerns, maintenance needs, and potential risks.",
     points: ["Property assessment", "Defect identification", "Pre-purchase checks"],
-    image: "/assets/portfolio_1.avif",
+    image: "/assets/projects/apata-ibadan/01-exterior-front.jpg",
   },
 ];
 
@@ -142,8 +142,8 @@ function Services({ onOpenQuote, embedded = false }) {
             <span>PLAN</span>
           </div>
           <img
-            src="/assets/Architectural blueprint.avif"
-            alt="Architectural construction blueprint"
+            src="/assets/projects/apata-ibadan/02-night-facade.jpg"
+            alt="Completed residential building with facade lighting"
           />
           <div className="services-hero-note">
             <span className="note-line" />
