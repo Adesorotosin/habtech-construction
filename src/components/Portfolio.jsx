@@ -17,7 +17,7 @@ const Portfolio = () => {
         <div className="portfolio-grid">
           {/* Left Column: Tall Image */}
           <div className="portfolio-card card-tall">
-            <img src="/assets/portfolio_1.avif" alt="Residential" />
+            <img src="/assets/projects/apata-ibadan/01-exterior-front.jpg" alt="Renovated residential building, Apata Ibadan" />
             <div className="portfolio-tag tag-orange">RESIDENTIAL</div>
           </div>
 
@@ -25,21 +25,21 @@ const Portfolio = () => {
           <div className="portfolio-right-col">
             {/* Top Wide Image */}
             <div className="portfolio-card card-wide">
-              <img src="/assets/portfolio_2.avif" alt="Residential Interior" />
+              <img src="/assets/projects/apata-ibadan/04-extension-works.jpg" alt="Residential extension works" />
               <div className="portfolio-tag tag-blue">RESIDENTIAL</div>
             </div>
 
             {/* Bottom Row (2 Images Side-by-Side) */}
             <div className="portfolio-bottom-row">
               <div className="portfolio-card card-small">
-                <img src="/assets/portfolio_3.avif" alt="Industrial Groundwork" />
+                <img src="/assets/projects/sango-ota/05-slab-reinforcement.jpg" alt="Reinforced concrete slab works" />
                 <div className="portfolio-tag tag-dark">INDUSTRIAL</div>
               </div>
 
               <div className="portfolio-card card-small">
-                <img src="/assets/portfolio_4.avif" alt="Infrastructure Steel Core" />
+                <img src="/assets/projects/sango-ota/01-foundation-trench.jpg" alt="Foundation groundworks" />
                 <div className="portfolio-tag tag-orange">INFRASTRUCTURE</div>
-                <div className="portfolio-text-overlay">STEEL CORE HUB</div>
+                <div className="portfolio-text-overlay">FOUNDATION WORKS</div>
               </div>
             </div>
           </div>
